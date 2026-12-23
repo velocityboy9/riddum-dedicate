@@ -40,13 +40,16 @@
 
   <script>
     const query = window.location.search;
+    const isFirefox = /Firefox/i.test(navigator.userAgent);
+    const schemeUrl = "riddum://dedicate" + query;
     const intentUrl = "intent://dedicate" + query + "#Intent;scheme=riddum;package=com.example.recordcrate;end";
 
+    const targetUrl = isFirefox ? schemeUrl : intentUrl;
     const btn = document.getElementById("openBtn");
-    btn.href = intentUrl;
+    btn.href = targetUrl;
 
     setTimeout(function () {
-      window.location.href = intentUrl;
+      window.location.href = targetUrl;
     }, 150);
   </script>
 </body>
