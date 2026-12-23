@@ -1,1 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Your Dedication</title>
+  <meta property="og:title" content="Open Your Dedication" />
+  <meta property="og:description" content="Tap to hear your live Riddum Radio DJ dedication and spin the track." />
+  <style>
+    html, body {
+      background: #111216 !important;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 24px;
+    }
+    .btn {
+      background: #f5b82e;
+      color: #111216;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 16px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      margin-top: 20px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <h2>Riddum Radio</h2>
+  <p>Your DJ is cueing up your dedication...</p>
+  <a id="openBtn" class="btn" href="#">Open Your Dedication</a>
 
+  <script>
+    const query = window.location.search;
+    const intentUrl = "intent://dedicate" + query + "#Intent;scheme=riddum;package=com.example.recordcrate;end";
+
+    const btn = document.getElementById("openBtn");
+    btn.href = intentUrl;
+
+    setTimeout(function () {
+      window.location.href = intentUrl;
+    }, 150);
+  </script>
+</body>
+</html>
